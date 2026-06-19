@@ -127,6 +127,11 @@ data class NotificationConfig(
     val addShowsUserInterfaceActions: Boolean = false,
     val alwaysSendNotifications: Boolean = true,
     /**
+     * When [true], notifications will not be forwarded to the watch while the phone screen is on
+     * and the device is unlocked (i.e. the user is actively using their phone).
+     */
+    val suppressNotificationsWhenPhoneInUse: Boolean = false,
+    /**
      * Mute all notification sounds on the phone when at least one watch is connected
      */
     val mutePhoneNotificationSoundsWhenConnected: Boolean = false,

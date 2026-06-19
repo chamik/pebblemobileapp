@@ -686,6 +686,23 @@ fun rememberSettingsItemsState(navBarNav: NavBarNav?, snackbarDisplay: SnackbarD
                     show = { pebbleFeatures.supportsNotificationFiltering() },
                 ) },
                 basicSettingsToggleItem(
+                    title = "Suppress notifications when using phone",
+                    description = "Don't send notifications to the watch while your phone screen is on and unlocked",
+                    topLevelType = TopLevelType.Phone,
+                    section = Section.Notifications,
+                    checked = libPebbleConfig.notificationConfig.suppressNotificationsWhenPhoneInUse,
+                    onCheckChanged = {
+                        libPebble.updateConfig(
+                            libPebbleConfig.copy(
+                                notificationConfig = libPebbleConfig.notificationConfig.copy(
+                                    suppressNotificationsWhenPhoneInUse = it
+                                )
+                            )
+                        )
+                    },
+                    show = { pebbleFeatures.supportsNotificationFiltering() },
+                ),
+                basicSettingsToggleItem(
                     title = "Always send notifications",
                     description = "Send notifications to the watch even when the phone screen is on",
                     topLevelType = TopLevelType.Phone,
